@@ -5,13 +5,16 @@
   "main": "index.js",
   "scripts": {
     "start": "node server.js",
-    "dev": "nodemon server.js"
+    "dev": "nodemon server.js",
+    "migrate:supabase": "node scripts/migrateToSupabase.js",
+    "setup-admin": "node setupAdmin.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
     "bcryptjs": "^3.0.3",
     "body-parser": "^2.2.1",
     "charset": "^1.0.1",
@@ -21,5 +24,8 @@
     "jsonwebtoken": "^9.0.3",
     "multer": "^2.0.2",
     "nodemon": "^3.1.11"
+  },
+  "engines": {
+    "node": ">=22.0.0 <26.0.0"
   }
 }

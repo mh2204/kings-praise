@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { apiGet, apiDelete } from '../../apiConfig';
+import { apiGet, apiDelete, apiPatch } from '../../apiConfig';
 
 const STATUS_OPTIONS = [
     { key: 'new', label: 'New' },
@@ -32,15 +32,7 @@ const PrayerManager = () => {
 
     const handleStatusChange = async (id, newStatus) => {
         try {
-            const token = localStorage.getItem('token');
-            await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/prayers/${id}`, {
-                method: 'PATCH',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Authorization': `Bearer ${token}`,
-                },
-                body: JSON.stringify({ status: newStatus }),
-            });
+            await apiPatch(`prayers/${id}`, { status: newStatus });
             fetchPrayers();
         } catch (err) {
             console.error('Failed to update status:', err);

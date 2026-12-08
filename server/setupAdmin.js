@@ -1,38 +1,34 @@
-const fs = require('fs');
-const path = require('path');
+require('dotenv').config();
 const bcrypt = require('bcryptjs');
-
-const dbPath = path.join(__dirname, 'data', 'db.json');
+const { supabase, queryData } = require('./utils/supabaseClient');
 
 const setupAdmin = async () => {
-    try {
-        const rawData = fs.readFileSync(dbPath);
-        const db = JSON.parse(rawData);
-
-        // Check if admin exists
-        const existingAdmin = db.users.find(u => u.username === 'admin');
-        if (existingAdmin) {
-            console.log('Admin user already exists.');
-            return;
-        }
-
-        const hashedPassword = await bcrypt.hash('password123', 10);
-        const newAdmin = {
-            id: Date.now(),
-            username: 'admin',
-            password: hashedPassword,
-            role: 'admin'
-        };
-
-        db.users.push(newAdmin);
-        fs.writeFileSync(dbPath, JSON.stringify(db, null, 2));
-        console.log('Admin user created successfully!');
-        console.log('Username: admin');
-        console.log('Password: password123');
-
-    } catch (error) {
-        console.error('Error creating admin:', error);
+    const username = process.env.ADMIN_USERNAME;
+    const password = process.env.ADMIN_PASSWORD;
+    if (!username || !password) {
+        throw new Error('ADMIN_USERNAME and ADMIN_PASSWORD must be configured');
     }
+
+    const admins = await queryData(
+        supabase.from('users').select('id').eq('role', 'admin').limit(1)
+    );
+    if (admins.length) {
+        throw new Error('An admin account already exists');
+    }
+
+    const passwordHash = await bcrypt.hash(password, 12);
+    await queryData(
+        supabase.from('users').insert({
+            id: Date.now(),
+            username,
+            password: passwordHash,
+            role: 'admin'
+        }).select('id').single()
+    );
+    console.log('Admin account created.');
 };
 
-setupAdmin();
+setupAdmin().catch(error => {
+    console.error('Unable to create admin account:', error.message);
+    process.exitCode = 1;
+});

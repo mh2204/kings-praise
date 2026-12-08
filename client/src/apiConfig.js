@@ -1,5 +1,7 @@
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
-const SERVER_URL = API_BASE_URL.replace('/api', '');
+const configuredApiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+const apiOrigin = configuredApiUrl.replace(/\/+$/, '').replace(/\/api$/, '');
+const SERVER_URL = /^https?:\/\//i.test(apiOrigin) ? apiOrigin : `https://${apiOrigin}`;
+const API_BASE_URL = `${SERVER_URL}/api`;
 
 /**
  * Fetches data from the backend API.
@@ -58,11 +60,22 @@ export const apiDelete = async (endpoint) => {
     return res.json();
 };
 
+/** PATCH request with auth */
+export const apiPatch = async (endpoint, body) => {
+    const res = await fetch(`${API_BASE_URL}/${endpoint}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json', ...getAuthHeaders() },
+        body: JSON.stringify(body)
+    });
+    if (!res.ok) throw new Error(`PATCH /${endpoint} failed: ${res.status}`);
+    return res.json();
+};
+
 /** Upload a file with auth */
 export const apiUpload = async (file) => {
     const formData = new FormData();
     formData.append('image', file);
-    const res = await fetch(`${SERVER_URL}/api/upload`, {
+    const res = await fetch(`${API_BASE_URL}/upload`, {
         method: 'POST',
         headers: getAuthHeaders(),
         body: formData

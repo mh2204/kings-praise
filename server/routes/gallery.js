@@ -1,49 +1,47 @@
 const express = require('express');
 const router = express.Router();
-const { readData, writeData } = require('../utils/fileHandler');
+const { supabase, queryData } = require('../utils/supabaseClient');
+const { deleteObject, getObjectPath } = require('../utils/storage');
 const { authenticateToken } = require('../middleware/auth');
 
 // GET all gallery items
-router.get('/', (req, res) => {
-    const data = readData();
-    res.json(data.gallery);
+router.get('/', async (req, res) => {
+    const gallery = await queryData(supabase.from('gallery').select('*').order('id'));
+    res.json(gallery);
 });
 
 // ADD new photo (Protected)
-router.post('/', authenticateToken, (req, res) => {
-    const { title, date, imageUrl, description } = req.body;
-    const db = readData();
-
+router.post('/', authenticateToken, async (req, res) => {
+    const { title, date, imageUrl, description, category } = req.body;
     const newItem = {
         id: Date.now(),
         title,
         date,
         imageUrl,
-        description
+        description,
+        category: category || null
     };
 
-    db.gallery.push(newItem);
-    if (writeData(db)) {
-        res.status(201).json(newItem);
-    } else {
-        res.status(500).json({ message: 'Error saving gallery item' });
-    }
+    const savedItem = await queryData(
+        supabase.from('gallery').insert(newItem).select().single()
+    );
+    res.status(201).json(savedItem);
 });
 
 // DELETE photo (Protected)
-router.delete('/:id', authenticateToken, (req, res) => {
-    const db = readData();
-    const id = parseInt(req.params.id);
-    const initialLength = db.gallery.length;
-
-    db.gallery = db.gallery.filter(item => item.id !== id);
-
-    if (db.gallery.length < initialLength) {
-        writeData(db);
-        res.json({ message: 'Item deleted' });
-    } else {
-        res.status(404).json({ message: 'Item not found' });
+router.delete('/:id', authenticateToken, async (req, res) => {
+    const id = Number(req.params.id);
+    if (!Number.isSafeInteger(id)) {
+        return res.status(400).json({ message: 'Invalid gallery item id' });
     }
+
+    const deleted = await queryData(
+        supabase.from('gallery').delete().eq('id', id).select('id,imageUrl').maybeSingle()
+    );
+    if (!deleted) return res.status(404).json({ message: 'Item not found' });
+    const objectPath = getObjectPath(deleted.imageUrl);
+    if (objectPath) await deleteObject(objectPath);
+    res.json({ message: 'Item deleted' });
 });
 
 module.exports = router;

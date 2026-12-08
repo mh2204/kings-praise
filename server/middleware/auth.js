@@ -1,6 +1,9 @@
 const jwt = require('jsonwebtoken');
 
 const SECRET_KEY = process.env.JWT_SECRET;
+if (!SECRET_KEY) {
+    throw new Error('JWT_SECRET must be configured');
+}
 
 const authenticateToken = (req, res, next) => {
     const authHeader = req.headers['authorization'];

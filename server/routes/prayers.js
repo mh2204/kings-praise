@@ -1,88 +1,69 @@
 const express = require('express');
 const router = express.Router();
-const { readData, writeData } = require('../utils/fileHandler');
+const { supabase, queryData } = require('../utils/supabaseClient');
 const { authenticateToken } = require('../middleware/auth');
 
-// GET all prayer requests (admin only)
-router.get('/', authenticateToken, (req, res) => {
-    const data = readData();
-    res.json(data.prayerRequests || []);
+router.get('/', authenticateToken, async (req, res) => {
+    const prayers = await queryData(
+        supabase.from('prayer_requests').select('*').order('id')
+    );
+    res.json(prayers);
 });
 
-// POST new prayer request (public — anyone can submit)
-router.post('/', (req, res) => {
+router.post('/', async (req, res) => {
     const { name, request, anonymous } = req.body;
-
-    if (!request) {
+    if (typeof request !== 'string' || !request.trim()) {
         return res.status(400).json({ error: 'Prayer request is required' });
-    }
-
-    const db = readData();
-    if (!db.prayerRequests) {
-        db.prayerRequests = [];
     }
 
     const newRequest = {
         id: Date.now(),
         name: anonymous ? 'Anonymous' : (name || 'Anonymous'),
-        request,
+        request: request.trim(),
         anonymous: !!anonymous,
         date: new Date().toISOString(),
-        prayed: 0
+        prayed: 0,
+        status: 'new'
     };
-
-    db.prayerRequests.push(newRequest);
-    if (writeData(db)) {
-        res.status(201).json(newRequest);
-    } else {
-        res.status(500).json({ error: 'Error saving prayer request' });
-    }
+    const savedRequest = await queryData(
+        supabase.from('prayer_requests').insert(newRequest).select().single()
+    );
+    res.status(201).json(savedRequest);
 });
 
-
-
-// PATCH update prayer request status (admin only)
-router.patch('/:id', authenticateToken, (req, res) => {
-    const db = readData();
-    if (!db.prayerRequests) {
-        return res.status(404).json({ error: 'No prayer requests found' });
-    }
-
-    const id = parseInt(req.params.id);
-    const prayer = db.prayerRequests.find(p => p.id === id);
-
-    if (!prayer) {
-        return res.status(404).json({ error: 'Prayer request not found' });
+router.patch('/:id', authenticateToken, async (req, res) => {
+    const id = Number(req.params.id);
+    if (!Number.isSafeInteger(id)) {
+        return res.status(400).json({ error: 'Invalid prayer request id' });
     }
 
     const { status } = req.body;
-    if (status) prayer.status = status;
-    prayer.updatedAt = new Date().toISOString();
-
-    if (writeData(db)) {
-        res.json(prayer);
-    } else {
-        res.status(500).json({ error: 'Error updating prayer request' });
+    if (!['new', 'praying', 'resolved'].includes(status)) {
+        return res.status(400).json({ error: 'Invalid prayer request status' });
     }
+
+    const updated = await queryData(
+        supabase.from('prayer_requests')
+            .update({ status, updatedAt: new Date().toISOString() })
+            .eq('id', id)
+            .select()
+            .maybeSingle()
+    );
+    if (!updated) return res.status(404).json({ error: 'Prayer request not found' });
+    res.json(updated);
 });
 
-// DELETE prayer request (protected — admin only)
-router.delete('/:id', authenticateToken, (req, res) => {
-    const db = readData();
-    if (!db.prayerRequests) {
-        return res.status(404).json({ error: 'No prayer requests found' });
+router.delete('/:id', authenticateToken, async (req, res) => {
+    const id = Number(req.params.id);
+    if (!Number.isSafeInteger(id)) {
+        return res.status(400).json({ error: 'Invalid prayer request id' });
     }
 
-    const id = parseInt(req.params.id);
-    const initialLength = db.prayerRequests.length;
-    db.prayerRequests = db.prayerRequests.filter(p => p.id !== id);
-
-    if (db.prayerRequests.length < initialLength) {
-        writeData(db);
-        res.json({ message: 'Prayer request deleted' });
-    } else {
-        res.status(404).json({ error: 'Prayer request not found' });
-    }
+    const deleted = await queryData(
+        supabase.from('prayer_requests').delete().eq('id', id).select('id')
+    );
+    if (!deleted.length) return res.status(404).json({ error: 'Prayer request not found' });
+    res.json({ message: 'Prayer request deleted' });
 });
 
 module.exports = router;
