@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import GalleryManager from './GalleryManager';
 import SermonManager from './SermonManager';
 import EventManager from './EventManager';
+import PrayerManager from './PrayerManager';
 import './Admin.css';
 
 const Dashboard = () => {
@@ -29,6 +30,7 @@ const Dashboard = () => {
                     <li className={activeTab === 'gallery' ? 'active' : ''} onClick={() => setActiveTab('gallery')}>Gallery</li>
                     <li className={activeTab === 'sermons' ? 'active' : ''} onClick={() => setActiveTab('sermons')}>Sermons</li>
                     <li className={activeTab === 'events' ? 'active' : ''} onClick={() => setActiveTab('events')}>Events</li>
+                    <li className={activeTab === 'prayers' ? 'active' : ''} onClick={() => setActiveTab('prayers')}>Prayers</li>
                 </ul>
                 <button onClick={handleLogout} className="btn btn-outline btn-sm mt-auto">Logout</button>
             </div>
@@ -41,6 +43,7 @@ const Dashboard = () => {
                     {activeTab === 'gallery' && <GalleryManager />}
                     {activeTab === 'sermons' && <SermonManager />}
                     {activeTab === 'events' && <EventManager />}
+                    {activeTab === 'prayers' && <PrayerManager />}
                 </div>
             </div>
         </div>

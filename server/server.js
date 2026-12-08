@@ -1,3 +1,4 @@
+require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const bodyParser = require('body-parser');
@@ -15,6 +16,7 @@ const authRouter = require('./routes/auth');
 const uploadRouter = require('./routes/upload');
 const galleryRouter = require('./routes/gallery');
 const contactRouter = require('./routes/contact');
+const prayersRouter = require('./routes/prayers');
 
 // Basic Route
 app.get('/', (req, res) => {
@@ -30,6 +32,7 @@ app.use('/api/auth', authRouter);
 app.use('/api/upload', uploadRouter);
 app.use('/api/gallery', galleryRouter);
 app.use('/api/contact', contactRouter);
+app.use('/api/prayers', prayersRouter);
 
 app.listen(PORT, () => {
     console.log(`Server running on http://localhost:${PORT}`);

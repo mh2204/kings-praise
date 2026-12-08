@@ -1,21 +1,63 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import './Hero.css';
 
 const Hero = () => {
-    return (
-        <div className="hero-container">
-            <div className="hero-overlay"></div>
-            <div className="hero-content text-center">
-                <h1>Kings Praise Church</h1>
-                <p>"Let everything that has breath praise the Lord." — Psalm 150:6</p>
-                <div className="hero-btns">
-                    <Link to="/services" className="btn btn-primary btn-large">Join Us for Worship</Link>
-                    <Link to="/sermons" className="btn btn-outline btn-large">Watch Live</Link>
-                </div>
-            </div>
-        </div>
-    );
+  const labelRef = useRef(null);
+  const titleRef = useRef(null);
+  const subtitleRef = useRef(null);
+  const ctaRef = useRef(null);
+
+  useEffect(() => {
+    // Staggered entrance animation
+    const els = [labelRef.current, titleRef.current, subtitleRef.current, ctaRef.current];
+    const timeouts = els.map((el, i) => {
+      if (!el) return null;
+      return setTimeout(() => {
+        el.style.opacity = '1';
+        el.style.transform = 'translateY(0)';
+      }, 200 + i * 250);
+    });
+    return () => timeouts.forEach(t => t && clearTimeout(t));
+  }, []);
+
+  return (
+    <section className="hero" id="hero">
+      {/* Background image */}
+      <div className="hero-bg" />
+
+      {/* Gradient overlay */}
+      <div className="hero-overlay" />
+
+      <div className="hero-content text-center">
+        <span ref={labelRef} className="hero-eyebrow">
+          Welcome to
+        </span>
+
+        <h1 ref={titleRef} className="hero-title">
+          Kings Praise
+          <br />
+          Church
+        </h1>
+
+        <p ref={subtitleRef} className="hero-subtitle">
+          A Place of Joyful Worship and Grace
+        </p>
+
+        <a
+          ref={ctaRef}
+          href="#services"
+          onClick={(e) => {
+            e.preventDefault();
+            document.querySelector('#services')?.scrollIntoView({ behavior: 'smooth' });
+          }}
+          className="hero-cta"
+        >
+          Join Us This Sunday
+        </a>
+      </div>
+    </section>
+  );
 };
 
 export default Hero;

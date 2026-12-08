@@ -1,0 +1,148 @@
+.give-section {
+  padding: var(--section-padding) 0;
+}
+
+.give-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .give-grid {
+    flex-direction: row;
+    gap: 64px;
+  }
+}
+
+.give-text {
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .give-text {
+    width: 50%;
+  }
+}
+
+.give-description {
+  font-size: 1rem;
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  line-height: 1.7;
+  margin-top: 24px;
+}
+
+.give-verse {
+  font-size: 1rem;
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  line-height: 1.7;
+  margin-top: 16px;
+}
+
+.give-verse-ref {
+  color: var(--primary);
+}
+
+/* Card */
+.give-card {
+  width: 100%;
+  background: var(--color-bg-card);
+  padding: 32px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+}
+
+@media (min-width: 768px) {
+  .give-card {
+    width: 50%;
+  }
+}
+
+.give-card-title {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  color: var(--text-dark);
+}
+
+.give-option {
+  margin-top: 24px;
+  padding: 16px;
+  border: 1px solid rgba(50, 205, 50, 0.2);
+}
+
+.give-option-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.give-option-icon {
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+.give-option-label {
+  flex: 1;
+  font-family: var(--font-body);
+  font-weight: 500;
+  color: var(--text-dark);
+}
+
+.give-copy-btn {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-family: var(--font-body);
+  padding: 6px 12px;
+  background: rgba(50, 205, 50, 0.12);
+  color: var(--primary);
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.give-copy-btn:hover {
+  background: var(--primary);
+  color: #0a2e0a;
+}
+
+.give-copy-btn--copied {
+  background: rgba(50, 205, 50, 0.2);
+}
+
+.give-option-details {
+  margin-top: 12px;
+  margin-left: 32px;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  font-family: var(--font-body);
+}
+
+.give-till-number {
+  font-family: monospace;
+  font-weight: 600;
+  color: var(--text-dark);
+  letter-spacing: 0.1em;
+}
+
+.give-option-steps {
+  margin-top: 16px;
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.give-footer-text {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  margin-top: 20px;
+  line-height: 1.6;
+}
+
+.give-contact-link {
+  color: var(--primary);
+  text-decoration: underline;
+}

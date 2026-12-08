@@ -1,29 +1,31 @@
+/* Page Header */
 .page-header {
     background-color: var(--secondary);
-    padding: 3rem 1rem;
-    margin-bottom: 2rem;
+    padding: clamp(80px, 12vh, 140px) 0 clamp(40px, 6vh, 80px);
+    margin-bottom: 0;
+    text-align: center;
 }
 
 .page-header h1 {
     color: var(--primary);
-    margin-bottom: 0.5rem;
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin-bottom: 0.75rem;
 }
 
-.mt-2 {
-    margin-top: 2rem;
+.page-header p {
+    color: var(--text-light);
+    font-size: 1.05rem;
 }
 
-.mt-4 {
-    margin-top: 4rem;
-}
+.mt-2 { margin-top: 2rem; }
+.mt-4 { margin-top: 4rem; }
 
 /* Beliefs Grid */
 .beliefs-grid {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 2rem;
-    justify-content: center;
-    margin-top: 2rem;
+    margin-top: 2.5rem;
 }
 
 .belief-card {
@@ -34,10 +36,16 @@
     box-shadow: var(--shadow);
     flex: 1;
     min-width: 250px;
+    transition: transform 0.3s;
+}
+
+.belief-card:hover {
+    transform: translateY(-4px);
 }
 
 .belief-card h3 {
     color: var(--primary);
+    font-size: 1.1rem;
 }
 
 /* Pastor Card */
@@ -110,6 +118,7 @@
     color: #999;
 }
 
+/* Form Elements */
 .form-group {
     margin-bottom: 1.5rem;
 }
@@ -136,7 +145,6 @@
     border-color: var(--primary);
 }
 
-
 /* Video Responsive */
 .video-responsive {
     overflow: hidden;
@@ -154,7 +162,6 @@
     width: 100%;
     position: absolute;
 }
-
 
 /* Gallery */
 .gallery-grid {
@@ -178,15 +185,11 @@
 
 .gallery-img-container {
     width: 100%;
-    /* height: 250px; Remove fixed height to prevent awkward white space if using contain */
-    /* Instead, let's keep aspect ratio but use contain if we want fixed boxes, OR usually auto height is better for no crop but uneven grid */
     height: 300px;
-    /* Keep fixed height for grid alignment consistency */
     display: flex;
     align-items: center;
     justify-content: center;
     background-color: #f8f9fa;
-    /* Light gray background for letters/padding */
     overflow: hidden;
 }
 
@@ -194,7 +197,6 @@
     width: 100%;
     height: 100%;
     object-fit: contain;
-    /* Changed from cover to contain to prevent cropping */
     transition: transform 0.5s;
 }
 
@@ -212,6 +214,7 @@
     color: var(--primary);
 }
 
+/* Event Date */
 .event-date {
     display: inline-block;
     background: var(--primary);
@@ -300,5 +303,195 @@
 
     to {
         opacity: 1;
+    }
+}
+
+/* Prayer Page */
+.prayer-hero {
+    background: var(--secondary);
+    padding: clamp(80px, 12vh, 140px) 0 clamp(40px, 6vh, 80px);
+    text-align: center;
+}
+
+.prayer-hero-content {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.prayer-eyebrow {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--primary);
+    margin-bottom: 1rem;
+}
+
+.prayer-title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--primary);
+    margin-bottom: 1rem;
+}
+
+.prayer-description {
+    font-size: 1.05rem;
+    color: var(--text-light);
+    line-height: 1.7;
+}
+
+.prayer-form-container {
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+.prayer-form-card {
+    background: white;
+    padding: 3rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 2px solid var(--primary);
+}
+
+.prayer-verse {
+    text-align: center;
+    margin-bottom: 2.5rem;
+    padding: 1.5rem;
+    background: var(--secondary);
+    border-radius: var(--radius);
+    border-left: 4px solid var(--primary);
+}
+
+.prayer-verse p {
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--text-dark);
+    line-height: 1.7;
+    margin: 0 0 0.5rem;
+}
+
+.prayer-verse-ref {
+    font-size: 0.9rem;
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.prayer-form .form-group {
+    margin-bottom: 1.25rem;
+}
+
+.prayer-form .form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    font-size: 0.9rem;
+}
+
+.prayer-form .form-group input[type="text"],
+.prayer-form .form-group textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    box-sizing: border-box;
+}
+
+.prayer-form .form-group input[type="text"]:focus,
+.prayer-form .form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(50, 205, 50, 0.15);
+}
+
+.prayer-form .form-group input.disabled {
+    background: #f5f5f5;
+    color: #999;
+}
+
+.checkbox-label {
+    display: flex !important;
+    align-items: center;
+    gap: 8px;
+    font-weight: 400 !important;
+    cursor: pointer;
+}
+
+.checkbox-label input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+.prayer-submit-btn {
+    width: 100%;
+    padding: 14px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    background: var(--primary);
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.prayer-submit-btn:hover:not(:disabled) {
+    background: var(--primary-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(50, 205, 50, 0.3);
+}
+
+.prayer-submit-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.prayer-status {
+    margin-top: 1rem;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.prayer-status.success {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.prayer-status.error {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+.status-icon {
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.prayer-confidential {
+    margin-top: 1.5rem;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--text-light);
+}
+
+.prayer-confidential .highlight {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+@media screen and (max-width: 768px) {
+    .prayer-form-card {
+        padding: 2rem 1.5rem;
     }
 }

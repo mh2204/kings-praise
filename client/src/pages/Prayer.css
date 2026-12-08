@@ -1,0 +1,31 @@
+.prayer-form-wrapper {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.prayer-confidential-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px;
+  margin-bottom: 32px;
+  background: rgba(50, 205, 50, 0.08);
+  border: 1px solid rgba(50, 205, 50, 0.25);
+}
+
+.prayer-confidential-notice svg {
+  color: var(--primary);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.prayer-confidential-text {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.75);
+  font-family: var(--font-body);
+  line-height: 1.7;
+}
+
+.prayer-confidential-highlight {
+  color: var(--primary);
+}

@@ -1,15 +1,14 @@
 import React, { useState, useEffect } from 'react';
+import { apiGet, apiPost, apiDelete, apiUpload, getImageUrl } from '../../apiConfig';
 
 const GalleryManager = () => {
     const [photos, setPhotos] = useState([]);
     const [title, setTitle] = useState('');
     const [description, setDescription] = useState('');
     const [file, setFile] = useState(null);
-    const token = localStorage.getItem('token');
 
     const fetchPhotos = async () => {
-        const res = await fetch('http://localhost:5000/api/gallery');
-        const data = await res.json();
+        const data = await apiGet('gallery');
         setPhotos(data);
     };
 
@@ -17,46 +16,26 @@ const GalleryManager = () => {
 
     const handleUpload = async (e) => {
         e.preventDefault();
-        const formData = new FormData();
-        formData.append('image', file);
-
-        // First upload image
-        const uploadRes = await fetch('http://localhost:5000/api/upload', {
-            method: 'POST',
-            body: formData
-        });
-
-        if (uploadRes.ok) {
-            const { filePath } = await uploadRes.json();
-
-            // Then save metadata
-            await fetch('http://localhost:5000/api/gallery', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Authorization': `Bearer ${token}`
-                },
-                body: JSON.stringify({
-                    title,
-                    description,
-                    imageUrl: filePath,
-                    date: new Date().toISOString()
-                })
+        try {
+            const { filePath } = await apiUpload(file);
+            await apiPost('gallery', {
+                title,
+                description,
+                imageUrl: filePath,
+                date: new Date().toISOString()
             });
-
             setTitle('');
             setDescription('');
             setFile(null);
             fetchPhotos();
+        } catch (err) {
+            console.error('Upload failed:', err);
         }
     };
 
     const handleDelete = async (id) => {
         if (!confirm('Delete this photo?')) return;
-        await fetch(`http://localhost:5000/api/gallery/${id}`, {
-            method: 'DELETE',
-            headers: { 'Authorization': `Bearer ${token}` }
-        });
+        await apiDelete(`gallery/${id}`);
         fetchPhotos();
     };
 
@@ -77,7 +56,7 @@ const GalleryManager = () => {
             <div className="manager-list">
                 {photos.map(p => (
                     <div key={p.id} className="manager-item">
-                        <img src={`http://localhost:5000${p.imageUrl}`} alt={p.title} className="thumb" />
+                        <img src={getImageUrl(p.imageUrl)} alt={p.title} className="thumb" />
                         <span>{p.title}</span>
                         <button onClick={() => handleDelete(p.id)} className="btn btn-danger btn-sm">Delete</button>
                     </div>

@@ -1,0 +1,74 @@
+.contact-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+@media (min-width: 1024px) {
+  .contact-layout {
+    flex-direction: row;
+  }
+}
+
+.contact-info-col,
+.contact-form-col {
+  width: 100%;
+}
+
+@media (min-width: 1024px) {
+  .contact-info-col {
+    width: 40%;
+  }
+
+  .contact-form-col {
+    width: 60%;
+  }
+}
+
+.contact-info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.contact-info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(50, 205, 50, 0.15);
+}
+
+.contact-info-icon {
+  color: var(--primary);
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.contact-info-label {
+  display: block;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--primary);
+  font-family: var(--font-body);
+  margin-bottom: 4px;
+}
+
+.contact-info-value {
+  font-size: 0.9rem;
+  color: var(--text-cream);
+  font-family: var(--font-body);
+  transition: color 0.3s;
+}
+
+a.contact-info-value:hover {
+  color: var(--primary);
+}
+
+.contact-map {
+  margin-top: 20px;
+  height: 300px;
+  overflow: hidden;
+}

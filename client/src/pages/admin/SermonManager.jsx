@@ -1,13 +1,12 @@
 import React, { useState, useEffect } from 'react';
+import { apiGet, apiPost, apiDelete } from '../../apiConfig';
 
 const SermonManager = () => {
     const [sermons, setSermons] = useState([]);
     const [form, setForm] = useState({ title: '', preacher: '', youtubeId: '', description: '', date: '' });
-    const token = localStorage.getItem('token');
 
     const fetchSermons = async () => {
-        const res = await fetch('http://localhost:5000/api/sermons');
-        const data = await res.json();
+        const data = await apiGet('sermons');
         setSermons(data);
     };
 
@@ -20,19 +19,9 @@ const SermonManager = () => {
     const handleSubmit = async (e) => {
         e.preventDefault();
         try {
-            const res = await fetch('http://localhost:5000/api/sermons', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Authorization': `Bearer ${token}`
-                },
-                body: JSON.stringify(form)
-            });
-
-            if (res.ok) {
-                setForm({ title: '', preacher: '', youtubeId: '', description: '', date: '' });
-                fetchSermons();
-            }
+            await apiPost('sermons', form);
+            setForm({ title: '', preacher: '', youtubeId: '', description: '', date: '' });
+            fetchSermons();
         } catch (err) {
             console.error(err);
         }
@@ -40,10 +29,7 @@ const SermonManager = () => {
 
     const handleDelete = async (id) => {
         if (!confirm('Delete this sermon?')) return;
-        await fetch(`http://localhost:5000/api/sermons/${id}`, {
-            method: 'DELETE',
-            headers: { 'Authorization': `Bearer ${token}` }
-        });
+        await apiDelete(`sermons/${id}`);
         fetchSermons();
     };
 

@@ -1,0 +1,147 @@
+.submission-form {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(50, 205, 50, 0.2);
+  padding: 32px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+}
+
+.submission-form-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 768px) {
+  .submission-form-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.submission-field {
+  margin-top: 20px;
+}
+
+.submission-label {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--primary);
+  font-family: var(--font-body);
+  margin-bottom: 8px;
+}
+
+.submission-input {
+  width: 100%;
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(50, 205, 50, 0.2);
+  color: var(--text-cream);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  transition: border-color 0.3s;
+  outline: none;
+}
+
+.submission-input:focus {
+  border-color: var(--primary);
+}
+
+.submission-input::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.submission-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2332CD32' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  padding-right: 40px;
+}
+
+.submission-textarea {
+  resize: none;
+}
+
+.submission-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: rgba(200, 80, 80, 1);
+  font-family: var(--font-body);
+  margin-top: 16px;
+}
+
+.submission-submit {
+  margin-top: 24px;
+  padding: 12px 32px;
+  background: var(--primary);
+  color: #0a2e0a;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+  font-family: var(--font-body);
+  border: none;
+  cursor: pointer;
+  transition: background 0.3s;
+  display: inline-flex;
+  align-items: center;
+}
+
+.submission-submit:hover {
+  background: #7fff7f;
+}
+
+.submission-submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Success state */
+.submission-success {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--primary);
+  padding: 40px;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+}
+
+.submission-success-icon {
+  margin-bottom: 16px;
+}
+
+.submission-success-title {
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  color: var(--text-cream);
+  margin-bottom: 8px;
+}
+
+.submission-success-text {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.7);
+  font-family: var(--font-body);
+  max-width: 420px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+.submission-send-another {
+  margin-top: 24px;
+  padding: 10px 24px;
+  border: 1px solid rgba(50, 205, 50, 0.4);
+  color: var(--primary);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-family: var(--font-body);
+  background: none;
+  cursor: pointer;
+  transition: border-color 0.3s;
+}
+
+.submission-send-another:hover {
+  border-color: var(--primary);
+}

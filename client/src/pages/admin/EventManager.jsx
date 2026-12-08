@@ -1,13 +1,12 @@
 import React, { useState, useEffect } from 'react';
+import { apiGet, apiPost, apiDelete } from '../../apiConfig';
 
 const EventManager = () => {
     const [events, setEvents] = useState([]);
     const [form, setForm] = useState({ title: '', date: '', time: '', description: '' });
-    const token = localStorage.getItem('token');
 
     const fetchEvents = async () => {
-        const res = await fetch('http://localhost:5000/api/events');
-        const data = await res.json();
+        const data = await apiGet('events');
         setEvents(data);
     };
 
@@ -20,19 +19,9 @@ const EventManager = () => {
     const handleSubmit = async (e) => {
         e.preventDefault();
         try {
-            const res = await fetch('http://localhost:5000/api/events', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Authorization': `Bearer ${token}`
-                },
-                body: JSON.stringify(form)
-            });
-
-            if (res.ok) {
-                setForm({ title: '', date: '', time: '', description: '' });
-                fetchEvents();
-            }
+            await apiPost('events', form);
+            setForm({ title: '', date: '', time: '', description: '' });
+            fetchEvents();
         } catch (err) {
             console.error(err);
         }
@@ -40,10 +29,7 @@ const EventManager = () => {
 
     const handleDelete = async (id) => {
         if (!confirm('Delete this event?')) return;
-        await fetch(`http://localhost:5000/api/events/${id}`, {
-            method: 'DELETE',
-            headers: { 'Authorization': `Bearer ${token}` }
-        });
+        await apiDelete(`events/${id}`);
         fetchEvents();
     };
 

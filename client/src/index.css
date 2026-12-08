@@ -1,40 +1,69 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400;500;600;700&display=swap');
-
+/* ─── Design Tokens ──────────────────────────────────────────── */
 :root {
-  --primary: #32CD32; /* Lime Green */
+  /* Primary palette — Kings Praise green theme */
+  --primary: #32CD32;
   --primary-hover: #2db82d;
-  --secondary: #F9F9F9; /* Very Soft Gray */
-  --text-dark: #333333;
-  --text-light: #666666;
-  --white: #ffffff;
-  --gold: #DAA520; /* Goldenrod/Soft Gold */
-  
+  --primary-dark: #28a428;
+  --secondary: #F9F9F9;
+  --gold: #DAA520;
+
+  /* CIMA-style backgrounds */
+  --color-navy: #0a2e0a;
+  --color-dark: #081f08;
+  --color-surface: rgba(255, 255, 255, 0.92);
+  --color-surface-alt: rgba(249, 249, 249, 0.95);
+  --color-bg-card: #ffffff;
+
+  /* Text */
+  --text-dark: #1A1A2E;
+  --text-muted: #6B5B73;
+  --text-cream: #ffffff;
+
+  /* Typography */
   --font-body: 'Poppins', sans-serif;
   --font-heading: 'Playfair Display', serif;
-  
-  --radius: 16px; /* Soft rounded corners */
-  --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+
+  /* Effects */
+  --radius: 12px;
+  --radius-lg: 16px;
+  --shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+  --shadow-lg: 0 20px 60px rgba(0,0,0,0.15);
+
+  /* Spacing */
+  --section-padding: clamp(80px, 12vh, 140px);
+  --max-width: 1200px;
 }
 
-* {
+/* ─── Reset ──────────────────────────────────────────────────── */
+*, *::before, *::after {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+  font-family: var(--font-body);
 }
 
 body {
   margin: 0;
   padding: 0;
   font-family: var(--font-body);
-  background-color: var(--white);
+  background-color: #ffffff;
   color: var(--text-dark);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
 }
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
   color: var(--text-dark);
   line-height: 1.2;
-  margin-bottom: 1rem;
 }
 
 a {
@@ -48,36 +77,115 @@ button {
   cursor: pointer;
   border: none;
   outline: none;
+  background: none;
 }
 
-/* Utilities */
+img, video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+/* ─── Layout ─────────────────────────────────────────────────── */
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
 .container {
-  max-width: 1200px;
+  max-width: var(--max-width);
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 24px;
 }
 
+/* ─── Buttons ────────────────────────────────────────────────── */
 .btn {
   padding: 12px 28px;
-  border-radius: 50px;
   font-weight: 600;
   transition: all 0.3s ease;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
 }
 
 .btn-primary {
   background-color: var(--primary);
-  color: white;
+  color: #0a2e0a;
 }
 
 .btn-primary:hover {
-  background-color: var(--primary-hover);
-  transform: translateY(-2px);
+  background-color: #7fff7f;
+  transform: translateY(-1px);
   box-shadow: 0 4px 12px rgba(50, 205, 50, 0.3);
 }
 
+.btn-outline {
+  background: transparent;
+  border: 2px solid var(--primary);
+  color: var(--primary);
+}
+
+.btn-outline:hover {
+  background: var(--primary);
+  color: #0a2e0a;
+}
+
+.btn-sm {
+  padding: 6px 14px;
+  font-size: 0.7rem;
+}
+
+/* ─── Utilities ──────────────────────────────────────────────── */
 .text-center { text-align: center; }
-.flex-center { display: flex; align-items: center; justify-content: center; }
+
+/* ─── Animations ─────────────────────────────────────────────── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+/* ─── Selection ──────────────────────────────────────────────── */
+::selection {
+  background: var(--primary);
+  color: #0a2e0a;
+}
+
+/* ─── Scrollbar ──────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-navy);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(50, 205, 50, 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(50, 205, 50, 0.5);
+}

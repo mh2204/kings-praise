@@ -1,54 +1,72 @@
 const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
-const IS_PROD = import.meta.env.PROD;
-const BASE_PATH = import.meta.env.BASE_URL; // '/kings-praise/'
+const SERVER_URL = API_BASE_URL.replace('/api', '');
 
 /**
- * Fetches data from either the local API (Dev) or the static db.json (Prod).
- * @param {string} endpoint - The resource name (e.g., 'events', 'sermons', 'gallery')
+ * Fetches data from the backend API.
+ * Set VITE_API_URL in your .env to point to your Render backend in production.
+ * @param {string} endpoint - The resource name (e.g., 'events', 'sermons', 'gallery', 'prayers')
  */
 export const fetchContent = async (endpoint) => {
-    if (IS_PROD) {
-        // In production, fetch the single big db.json file
-        // Note: BASE_PATH includes trailing slash usually
-        const response = await fetch(`${BASE_PATH}db.json`);
-        const db = await response.json();
-        const data = db[endpoint];
-
-        // Fix image paths in static mode if necessary
-        if (endpoint === 'gallery' && data) {
-            return data.map(item => ({
-                ...item,
-                // Ensure imageUrl has the correct base path prefix if it's relative
-                imageUrl: item.imageUrl.startsWith('/')
-                    ? item.imageUrl // Logic handled in component or here? Component usually easier but consistency matters.
-                    : item.imageUrl
-            }));
-        }
-        return data;
-    } else {
-        // In dev, hit the Express server
-        const response = await fetch(`${API_BASE_URL}/${endpoint}`);
-        return response.json();
-    }
+    const response = await fetch(`${API_BASE_URL}/${endpoint}`);
+    if (!response.ok) throw new Error(`Failed to fetch ${endpoint}`);
+    return response.json();
 };
 
 /**
- * Helper to get full image URL correctly in both environments
+ * Helper to get full image URL correctly in both dev and production.
  */
 export const getImageUrl = (path) => {
     if (!path) return '';
     if (path.startsWith('http')) return path;
+    return `${SERVER_URL}${path}`;
+};
 
-    // If prod, prepend base path (e.g. /kings-praise/) to the /uploads/... path
-    if (IS_PROD) {
-        // Warning: path usually comes as '/uploads/file.png' from db
-        // properties: BASE_PATH = '/kings-praise/'
-        // Result needed: '/kings-praise/uploads/file.png'
-        // If we simply join, ensure no double slashes if path has leading slash
-        const cleanPath = path.startsWith('/') ? path.substring(1) : path;
-        return `${BASE_PATH}${cleanPath}`;
-    }
+// ── Authenticated API helpers (for admin & forms) ────────────────────
 
-    // If dev, point to localhost server
-    return `http://localhost:5000${path}`;
+const getAuthHeaders = () => {
+    const token = localStorage.getItem('token');
+    return token ? { 'Authorization': `Bearer ${token}` } : {};
+};
+
+/** GET request with auth */
+export const apiGet = async (endpoint) => {
+    const res = await fetch(`${API_BASE_URL}/${endpoint}`, {
+        headers: getAuthHeaders()
+    });
+    if (!res.ok) throw new Error(`GET /${endpoint} failed: ${res.status}`);
+    return res.json();
+};
+
+/** POST request with auth */
+export const apiPost = async (endpoint, body) => {
+    const res = await fetch(`${API_BASE_URL}/${endpoint}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', ...getAuthHeaders() },
+        body: JSON.stringify(body)
+    });
+    if (!res.ok) throw new Error(`POST /${endpoint} failed: ${res.status}`);
+    return res.json();
+};
+
+/** DELETE request with auth */
+export const apiDelete = async (endpoint) => {
+    const res = await fetch(`${API_BASE_URL}/${endpoint}`, {
+        method: 'DELETE',
+        headers: getAuthHeaders()
+    });
+    if (!res.ok) throw new Error(`DELETE /${endpoint} failed: ${res.status}`);
+    return res.json();
+};
+
+/** Upload a file with auth */
+export const apiUpload = async (file) => {
+    const formData = new FormData();
+    formData.append('image', file);
+    const res = await fetch(`${SERVER_URL}/api/upload`, {
+        method: 'POST',
+        headers: getAuthHeaders(),
+        body: formData
+    });
+    if (!res.ok) throw new Error(`Upload failed: ${res.status}`);
+    return res.json();
 };

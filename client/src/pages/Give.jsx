@@ -1,35 +1,65 @@
-import React from 'react';
-import './Pages.css';
+import React, { useState } from 'react';
+import PublicPage from '../components/PublicPage';
+import './Give.css';
 
 const Give = () => {
-    return (
-        <div className="page-container">
-            <div className="page-header text-center">
-                <h1>Give</h1>
-                <p>Generosity is an act of worship.</p>
-            </div>
+  const [copied, setCopied] = useState(false);
+  const tillNumber = '8860514';
 
-            <section className="section container text-center">
-                <div style={{ maxWidth: '600px', margin: '0 auto' }}>
-                    <p className="lead-text">"Each of you should give what you have decided in your heart to give, not reluctantly or under compulsion, for God loves a cheerful giver." — 2 Corinthians 9:7</p>
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(tillNumber);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.prompt('Church Till Number:', tillNumber);
+    }
+  };
 
-                    <div className="give-card mt-4">
-                        <h2>M-Pesa Buy Goods</h2>
-                        <div className="mpesa-details">
-                            <p>Till Number:</p>
-                            <h3 className="highlight-number">8860514</h3>
-                            <p>Kings Praise Church</p>
-                        </div>
-                        <p className="step-note">1. Go to M-Pesa &gt; Lipa na M-Pesa &gt; Buy Goods and Services</p>
-                        <p className="step-note">2. Enter Till Number: <strong>8860514</strong></p>
-                        <p className="step-note">3. Enter Amount and PIN</p>
-                    </div>
+  return (
+    <PublicPage
+      label="Give"
+      eyebrow="Generosity"
+      title="Partner With Us"
+      description="Your generous giving helps us spread the Gospel and transform lives."
+    >
+      <div className="give-page-content">
+        <p className="give-page-verse">
+          &ldquo;Each of you should give what you have decided in your heart to give,
+          not reluctantly or under compulsion, for God loves a cheerful giver.&rdquo;
+          <br />
+          <span className="give-page-verse-ref">&mdash; 2 Corinthians 9:7</span>
+        </p>
 
-                    <p className="mt-2">Thank you for supporting the ministry work.</p>
-                </div>
-            </section>
+        <div className="give-page-card">
+          <h2 className="give-page-card-title">M-Pesa Buy Goods</h2>
+
+          <div className="give-page-mpesa">
+            <p className="give-page-mpesa-label">Till Number:</p>
+            <h3 className="give-page-mpesa-number">{tillNumber}</h3>
+            <p className="give-page-mpesa-name">Kings Praise Church</p>
+          </div>
+
+          <button
+            onClick={handleCopy}
+            className={`give-page-copy ${copied ? 'give-page-copy--copied' : ''}`}
+          >
+            {copied ? 'Copied!' : 'Copy Till Number'}
+          </button>
+
+          <div className="give-page-steps">
+            <p>1. Go to M-Pesa &gt; Lipa na M-Pesa &gt; Buy Goods and Services</p>
+            <p>2. Enter Till Number: <strong>{tillNumber}</strong></p>
+            <p>3. Enter Amount and PIN</p>
+          </div>
+
+          <p className="give-page-thankyou">
+            Thank you for supporting the ministry work.
+          </p>
         </div>
-    );
+      </div>
+    </PublicPage>
+  );
 };
 
 export default Give;

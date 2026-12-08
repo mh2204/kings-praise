@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { apiPost } from '../../apiConfig';
 import './Admin.css';
 
 const Login = () => {
@@ -11,21 +12,11 @@ const Login = () => {
     const handleLogin = async (e) => {
         e.preventDefault();
         try {
-            const res = await fetch('http://localhost:5000/api/auth/login', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ username, password })
-            });
-
-            if (res.ok) {
-                const data = await res.json();
-                localStorage.setItem('token', data.token);
-                navigate('/admin/dashboard');
-            } else {
-                setError('Invalid credentials');
-            }
+            const data = await apiPost('auth/login', { username, password });
+            localStorage.setItem('token', data.token);
+            navigate('/admin/dashboard');
         } catch (err) {
-            setError('Login failed');
+            setError('Invalid credentials');
         }
     };
 

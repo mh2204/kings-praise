@@ -1,0 +1,57 @@
+.livestream-section {
+  position: relative;
+  z-index: 10;
+  background: rgba(10, 46, 10, 0.85);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  padding: var(--section-padding) 0;
+}
+
+.livestream-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: var(--text-cream);
+  margin-top: 16px;
+}
+
+.livestream-player {
+  max-width: 900px;
+  margin: 48px auto 0;
+  aspect-ratio: 16/9;
+  background: rgba(0,0,0,0.3);
+  border: 1px solid rgba(50, 205, 50, 0.3);
+}
+
+.livestream-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.livestream-play-btn {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--primary);
+}
+
+.livestream-placeholder-text {
+  font-size: 1rem;
+  color: rgba(255,255,255,0.7);
+  font-family: var(--font-body);
+  margin-top: 16px;
+}
+
+.livestream-schedule {
+  text-align: center;
+  font-size: 0.875rem;
+  color: rgba(255,255,255,0.6);
+  font-family: var(--font-body);
+  margin-top: 24px;
+}

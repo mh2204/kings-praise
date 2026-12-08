@@ -1,0 +1,95 @@
+/* ─── About Section ──────────────────────────────────────────── */
+.about-section {
+  padding: var(--section-padding) 0;
+}
+
+.about-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .about-grid {
+    flex-direction: row;
+    gap: 64px;
+  }
+}
+
+.about-text {
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .about-text {
+    width: 55%;
+  }
+}
+
+.section-eyebrow {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--primary);
+  font-family: var(--font-body);
+  font-weight: 400;
+}
+
+.section-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: var(--text-dark);
+  margin-top: 16px;
+  line-height: 1.2;
+}
+
+.about-description {
+  font-size: 1rem;
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  line-height: 1.7;
+  margin-top: 24px;
+  max-width: 520px;
+}
+
+.about-link {
+  display: inline-block;
+  margin-top: 24px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--primary);
+  font-family: var(--font-body);
+  transition: letter-spacing 0.3s;
+}
+
+.about-link:hover {
+  letter-spacing: 0.05em;
+}
+
+.about-image-wrapper {
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .about-image-wrapper {
+    width: 40%;
+  }
+}
+
+.about-image {
+  width: 100%;
+  aspect-ratio: 9/10;
+  object-fit: cover;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+}
+
+.about-pastor-name {
+  display: block;
+  margin-top: 16px;
+  font-size: 1.25rem;
+  font-family: var(--font-body);
+  color: var(--primary);
+  font-weight: 500;
+}
